@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<!-- saved from url=(0060)file:///C:/Users/Acer/Downloads/gimpele-platforma%20(1).html -->
+<html lang="ro"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gimpele de Petroșani — Platformă de Informare Independentă</title>
+<link href="./Gimpele de Petroșani — Platformă de Informare Independentă_files/css2" rel="stylesheet">
+<link rel="stylesheet" href="./Gimpele de Petroșani — Platformă de Informare Independentă_files/leaflet.css">
+<script src="./Gimpele de Petroșani — Platformă de Informare Independentă_files/leaflet.js.descărcare"></script>
+<style>
+:root{--bg:#1a1a1a;--bg2:#222;--bg3:#2a2a2a;--red:#cc0000;--rd:#880000;--wh:#fff;--gr:#ccc;--gr2:#888;--bd:#333;--gn:#2a6e2a;--gl:#4caf50;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--wh);font-family:'Source Sans 3',sans-serif;font-size:15px;line-height:1.6;}
+a{text-decoration:none;color:inherit;cursor:pointer;}
+.mw{max-width:1200px;margin:0 auto;padding:0 20px;}
+.page{display:none;}.page.active{display:block;}
+
+/* TOP BAR */
+.topbar{background:#111;border-bottom:1px solid var(--bd);padding:6px 0;font-size:12px;}
+.tbi{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;}
+.topbar a{color:var(--gr2);transition:color .2s;}.topbar a:hover{color:var(--red);}
+.ttemp{color:var(--wh);font-weight:700;}.tdate{color:var(--gr2);}
+
+/* MASTHEAD */
+.mast{background:var(--bg);padding:18px 0 12px;border-bottom:3px solid var(--red);text-align:center;}
+.mast h1{font-family:'Playfair Display',serif;font-size:clamp(36px,8vw,86px);font-weight:900;color:var(--wh);line-height:.95;letter-spacing:-2px;}
+.mast h1 span{color:var(--red);}
+.mflag{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gr2);margin-bottom:5px;}
+.msub{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gr2);margin-top:7px;}
+.msub span{color:var(--red);}
+
+/* REPLICA */
+.rep{background:#1a0000;border-top:1px solid #440000;border-bottom:1px solid #440000;padding:5px 0;text-align:center;}
+.rep-i{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;}
+.rep span{font-size:12px;font-weight:700;color:#fff;}
+.rep em{font-size:11px;color:#cc6666;font-style:normal;}
+
+/* NAV */
+nav{background:#111;border-bottom:2px solid var(--rd);position:sticky;top:0;z-index:100;}
+.ni{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;overflow-x:auto;}
+nav a{font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--gr);padding:12px 13px;border-right:1px solid var(--bd);white-space:nowrap;transition:background .2s,color .2s;display:block;}
+nav a:first-child{border-left:1px solid var(--bd);}
+nav a:hover,nav a.active{background:var(--red);color:#fff;}
+
+/* TICKERS */
+.bbar{background:var(--red);display:flex;align-items:center;overflow:hidden;height:34px;}
+.blbl{background:#111;color:#fff;font-size:10px;font-weight:700;letter-spacing:2px;padding:0 12px;height:100%;display:flex;align-items:center;white-space:nowrap;flex-shrink:0;}
+.tw{flex:1;overflow:hidden;}
+.tk{display:flex;animation:tk 42s linear infinite;white-space:nowrap;}
+.tk span{margin-right:60px;font-size:12px;color:#fff;font-weight:600;}
+.tk span::before{content:"▸ ";}
+@keyframes tk{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.pbar{background:var(--bg3);border-top:1px solid var(--bd);display:flex;align-items:center;overflow:hidden;height:32px;}
+.plbl{background:var(--gn);color:#fff;font-size:10px;font-weight:700;letter-spacing:2px;padding:0 12px;height:100%;display:flex;align-items:center;white-space:nowrap;flex-shrink:0;}
+.tkp{display:flex;animation:tk 55s linear infinite;white-space:nowrap;}
+.tkp span{margin-right:60px;font-size:12px;color:#aaddaa;}
+.tkp span::before{content:"✦ ";color:var(--gl);}
+
+/* LABELS & DIVIDERS */
+.sl{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--red);border-bottom:2px solid var(--red);display:inline-block;padding-bottom:3px;margin-bottom:8px;}
+.sd{display:flex;align-items:center;gap:12px;padding:18px 0 12px;border-top:2px solid var(--red);margin-top:4px;}
+.sd h2{font-family:'Playfair Display',serif;font-size:19px;font-weight:900;text-transform:uppercase;letter-spacing:2px;color:var(--wh);white-space:nowrap;}
+.sd .ln{flex:1;height:1px;background:var(--bd);}
+
+/* HERO */
+.hero{display:grid;grid-template-columns:1fr 270px;gap:0;padding:20px 0;border-bottom:1px solid var(--bd);}
+.hm{padding-right:20px;border-right:1px solid var(--bd);}
+.hm h2{font-family:'Playfair Display',serif;font-size:clamp(20px,3vw,36px);font-weight:900;line-height:1.15;color:var(--wh);margin-bottom:9px;}
+.hdeck{font-size:14px;font-style:italic;color:var(--gr);margin-bottom:10px;font-family:'Libre Baskerville',serif;line-height:1.6;}
+.himg{width:100%;height:230px;background:var(--bg3);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:50px;margin-bottom:12px;}
+.hm p{font-size:13px;line-height:1.8;color:var(--gr);column-count:2;column-gap:16px;}
+.byl{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--gr2);margin:8px 0 3px;}
+.atm{font-size:11px;color:var(--gr2);margin-bottom:8px;}
+.hs{padding-left:16px;}
+.si{padding:11px 0;border-bottom:1px solid var(--bd);cursor:pointer;}
+.si:last-child{border-bottom:none;}
+.si h3{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;line-height:1.25;color:var(--wh);margin-bottom:4px;transition:color .2s;}
+.si:hover h3{color:var(--red);}
+.si p{font-size:12px;color:var(--gr2);line-height:1.5;}
+
+/* STATS */
+.srow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0;}
+.sb{background:var(--bg2);border:1px solid var(--bd);border-left:3px solid var(--red);padding:12px 14px;}
+.sbl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gr2);margin-bottom:5px;}
+.sbv{font-family:'Playfair Display',serif;font-size:24px;font-weight:900;color:var(--red);line-height:1;}
+.sbd{font-size:12px;color:var(--gr2);margin-top:3px;}
+
+/* CARDS */
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;padding:14px 0 20px;}
+.card{background:var(--bg2);border:1px solid var(--bd);transition:border-color .2s,transform .2s;cursor:pointer;}
+.card:hover{border-color:var(--red);transform:translateY(-2px);}
+.ci{width:100%;height:130px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:36px;border-bottom:1px solid var(--bd);}
+.cb{padding:13px;}
+.cb h3{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;line-height:1.3;color:var(--wh);margin-bottom:6px;}
+.cb p{font-size:12px;color:var(--gr2);line-height:1.6;margin-bottom:7px;}
+.rm{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--red);}
+
+/* AI BOX */
+.aib{background:var(--bg2);border:1px solid var(--bd);border-left:3px solid var(--red);padding:15px;margin:14px 0;}
+.aih{display:flex;align-items:center;gap:10px;margin-bottom:9px;}
+.aibdg{background:var(--red);color:#fff;font-size:9px;font-weight:700;letter-spacing:2px;padding:3px 8px;}
+.ait{font-size:11px;color:var(--gr2);}
+.aib h3{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--wh);margin-bottom:7px;}
+.aib p{font-size:13px;color:var(--gr);line-height:1.7;}
+
+/* TABLE */
+.dt{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px;}
+.dt th{background:#111;color:var(--red);font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:9px 10px;text-align:left;border-bottom:2px solid var(--rd);}
+.dt td{padding:9px 10px;border-bottom:1px solid var(--bd);color:var(--gr);}
+.dt tr:hover td{background:var(--bg2);}
+.v{color:var(--red);font-weight:700;}
+.w{color:#ff6b6b;}.ok{color:#aaddaa;}.md{color:#ffaa00;}
+
+/* FORMS */
+.fb{background:var(--bg2);border:1px solid var(--bd);border-top:3px solid var(--red);padding:20px;margin:14px 0;}
+.fb h3{font-family:'Playfair Display',serif;font-size:19px;margin-bottom:8px;}
+.fn{font-size:12px;color:var(--gl);background:#1a2e1a;border:1px solid #2a4a2a;padding:7px 12px;margin-bottom:14px;}
+.fg{margin-bottom:12px;}
+.fg label{display:block;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--gr2);margin-bottom:5px;}
+.fg input,.fg select,.fg textarea{width:100%;padding:9px 11px;background:var(--bg3);border:1px solid var(--bd);color:var(--wh);font-family:'Source Sans 3',sans-serif;font-size:14px;outline:none;transition:border-color .2s;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--red);}
+.fg textarea{height:100px;resize:vertical;}
+.fg select option{background:var(--bg3);}
+.btnr{background:var(--red);color:#fff;border:none;padding:11px 24px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:background .2s;font-family:'Source Sans 3',sans-serif;}
+.btnr:hover{background:var(--rd);}
+.btng{background:var(--bg3);color:var(--gr);border:1px solid var(--bd);padding:9px 16px;font-size:11px;font-weight:700;cursor:pointer;font-family:'Source Sans 3',sans-serif;}
+
+/* MAP */
+#map-sez{width:100%;height:400px;border:1px solid var(--bd);background:var(--bg3);margin:12px 0;}
+.mleg{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:8px;}
+.mli{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--gr2);}
+.mld{width:11px;height:11px;border-radius:50%;flex-shrink:0;}
+
+/* SEZ STATS */
+.ss{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin:12px 0;}
+.ssi{background:var(--bg2);border:1px solid var(--bd);padding:11px;text-align:center;}
+.ssi .ico{font-size:20px;margin-bottom:4px;}
+.ssi .num{font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:var(--red);}
+.ssi .lbl{font-size:11px;color:var(--gr2);margin-top:2px;}
+
+/* GPS */
+.gpsnot{background:#1a1a00;border:1px solid #444400;padding:11px 14px;margin-bottom:12px;display:none;}
+.gpsnot p{font-size:13px;color:#ffee88;margin-bottom:7px;}
+.gpsnot ul{font-size:12px;color:var(--gr2);margin-left:14px;line-height:1.8;}
+
+/* CONTRACT INFO */
+.ctinfo{background:#001a00;border:1px solid #004400;padding:11px;margin-bottom:12px;display:none;}
+
+/* ARBORE */
+.arb{background:var(--bg2);border:1px solid var(--bd);padding:16px;margin:12px 0;text-align:center;}
+.arb h3{font-family:'Playfair Display',serif;font-size:17px;margin-bottom:12px;color:var(--wh);}
+.rn{display:inline-block;background:var(--bg3);border:1px solid var(--bd);padding:5px 12px;font-size:12px;color:var(--wh);margin:3px;}
+.rnr{border-color:var(--red);color:var(--red);}
+.rl{color:var(--gr2);font-size:16px;margin:3px;}
+
+/* AVERE BARS */
+.avb{display:flex;align-items:center;gap:8px;margin-bottom:7px;}
+.avb .an{font-size:11px;color:var(--gr2);width:38px;flex-shrink:0;}
+.avb .bw{flex:1;background:var(--bg3);height:20px;}
+.avb .bf{background:var(--red);height:100%;transition:width .5s;}
+.avb .bv{font-size:11px;color:var(--wh);margin-left:7px;width:75px;flex-shrink:0;}
+
+/* FIRMA */
+.fcard{background:var(--bg2);border:1px solid var(--bd);padding:16px;margin-bottom:12px;}
+.fcard h3{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--wh);margin-bottom:11px;padding-bottom:8px;border-bottom:1px solid var(--bd);}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
+.ff .fk{color:var(--gr2);font-size:10px;margin-bottom:2px;}
+.ff .fv{color:var(--wh);font-weight:600;font-size:13px;}
+
+/* INFO */
+.ip{max-width:800px;padding:22px 0;}
+.ip h3{font-family:'Playfair Display',serif;font-size:21px;margin-bottom:11px;color:var(--wh);}
+.ip p{font-size:14px;color:var(--gr);line-height:1.9;margin-bottom:11px;}
+.ibox{background:var(--bg2);border:1px solid var(--bd);border-left:3px solid var(--red);padding:13px 16px;margin-bottom:11px;font-size:13px;color:var(--gr);line-height:1.9;}
+
+/* NOTIF */
+.notif{position:fixed;top:18px;right:18px;background:#111;color:#fff;padding:12px 16px;font-size:13px;font-weight:600;border-left:4px solid var(--gl);z-index:9999;transform:translateX(130%);transition:transform .3s;max-width:270px;}
+.notif.show{transform:translateX(0);}
+
+/* FOOTER */
+footer{background:#111;border-top:3px solid var(--rd);margin-top:36px;padding:26px 0 14px;}
+.fi{max-width:1200px;margin:0 auto;padding:0 20px;}
+.ffg{display:grid;grid-template-columns:2fr 1fr 1fr;gap:26px;margin-bottom:18px;}
+.ffb h3{font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:var(--wh);margin-bottom:6px;}
+.ffb h3 span{color:var(--red);}
+.ffb p{font-size:13px;color:var(--gr2);line-height:1.7;}
+.ffc h4{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:9px;}
+.ffc ul{list-style:none;}
+.ffc li{margin-bottom:5px;}
+.ffc li a{font-size:13px;color:var(--gr2);transition:color .2s;}
+.ffc li a:hover{color:var(--wh);}
+.fbot{border-top:1px solid var(--bd);padding-top:11px;display:flex;justify-content:space-between;font-size:11px;color:var(--gr2);flex-wrap:wrap;gap:5px;}
+
+/* SOURCE BADGE — buton mic „Sursă" lângă fiecare afirmație */
+.src{display:inline-flex;align-items:center;gap:4px;background:#1a2a1a;border:1px solid #2a4a2a;color:#aaddaa;font-size:10px;font-weight:700;padding:2px 7px;border-radius:2px;margin-left:5px;cursor:pointer;transition:all .2s;text-decoration:none;letter-spacing:.5px;vertical-align:middle;}
+.src:hover{background:#2a4a2a;color:#fff;}
+.src::before{content:"📄";font-size:9px;}
+.src.gov{background:#0a1a2a;border-color:#1a3a5a;color:#88bbdd;}
+.src.gov:hover{background:#1a3a5a;color:#fff;}
+.src.lg{padding:3px 10px;font-size:11px;}
+
+/* SURSĂ-LIST — listă de surse sub un tabel */
+.srclist{background:#0a1a0a;border:1px solid #2a4a2a;padding:11px 14px;margin:8px 0 14px;font-size:11px;color:#aaddaa;line-height:1.8;}
+.srclist b{color:#fff;font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:9px;display:block;margin-bottom:4px;}
+.srclist a{color:#88dd88;text-decoration:underline;}
+.srclist a:hover{color:#fff;}
+
+/* DREPTURI — carduri pentru pagina Drepturile Tale */
+.dr{background:var(--bg2);border:1px solid var(--bd);border-left:3px solid var(--gl);padding:15px 17px;margin-bottom:11px;}
+.dr h3{font-family:'Playfair Display',serif;font-size:17px;color:var(--wh);margin-bottom:6px;display:flex;align-items:center;gap:8px;}
+.dr .law{font-size:10px;color:var(--gl);letter-spacing:1.5px;font-weight:700;margin-bottom:8px;}
+.dr p{font-size:13px;color:var(--gr);line-height:1.8;margin-bottom:7px;}
+.dr .action{background:#0a1a0a;border:1px solid #2a4a2a;padding:8px 12px;margin-top:8px;font-size:12px;color:#aaddaa;line-height:1.7;}
+.dr .action b{color:#fff;}
+
+/* RĂSPUNSURI — secțiunea cu cazuri rezolvate */
+.rsp{background:var(--bg2);border:1px solid var(--bd);border-left:3px solid var(--gl);padding:14px 16px;margin-bottom:10px;}
+.rsp .rh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:7px;}
+.rsp h4{font-family:'Playfair Display',serif;font-size:15px;color:var(--wh);}
+.rsp .ds{font-size:11px;color:var(--gl);font-weight:700;letter-spacing:1px;background:#0a1a0a;border:1px solid #2a4a2a;padding:3px 8px;white-space:nowrap;}
+.rsp p{font-size:13px;color:var(--gr);line-height:1.7;margin-bottom:6px;}
+.rsp .meta{font-size:11px;color:var(--gr2);margin-top:7px;display:flex;flex-wrap:wrap;gap:11px;}
+.rsp .meta span b{color:var(--wh);}
+
+/* IGNORATĂ — sesizări fără răspuns */
+.ign{background:var(--bg2);border:1px solid var(--bd);border-left:3px solid var(--red);padding:14px 16px;margin-bottom:10px;}
+.ign .rh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:7px;}
+.ign h4{font-family:'Playfair Display',serif;font-size:15px;color:var(--wh);}
+.ign .ds{font-size:11px;color:#ff8888;font-weight:700;letter-spacing:1px;background:#1a0000;border:1px solid #440000;padding:3px 8px;white-space:nowrap;}
+.ign p{font-size:13px;color:var(--gr);line-height:1.7;margin-bottom:6px;}
+.ign .meta{font-size:11px;color:var(--gr2);margin-top:7px;display:flex;flex-wrap:wrap;gap:11px;}
+
+/* CALENDAR — săptămâna în consiliu */
+.cal{background:var(--bg2);border:1px solid var(--bd);padding:15px;margin-bottom:14px;}
+.cal h3{font-family:'Playfair Display',serif;font-size:16px;color:var(--wh);margin-bottom:11px;padding-bottom:8px;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:9px;}
+.cal h3 .dt{font-size:11px;color:var(--red);font-weight:700;letter-spacing:1px;}
+.cal .ev{display:flex;gap:12px;padding:10px 0;border-bottom:1px dashed var(--bd);align-items:flex-start;}
+.cal .ev:last-child{border-bottom:none;}
+.cal .ev .day{flex-shrink:0;width:48px;text-align:center;}
+.cal .ev .day .d{font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:var(--red);line-height:1;}
+.cal .ev .day .m{font-size:9px;color:var(--gr2);letter-spacing:1.5px;text-transform:uppercase;margin-top:2px;}
+.cal .ev .body{flex:1;min-width:0;}
+.cal .ev .body h4{font-size:13px;color:var(--wh);font-weight:700;margin-bottom:3px;}
+.cal .ev .body p{font-size:12px;color:var(--gr2);line-height:1.6;}
+.cal .ev .body .tag{display:inline-block;font-size:9px;font-weight:700;letter-spacing:1px;padding:2px 6px;margin-top:4px;}
+.cal .ev .body .tag.h{background:#1a0000;color:#ff6666;border:1px solid #440000;}
+.cal .ev .body .tag.t{background:#1a1000;color:#ffaa00;border:1px solid #443300;}
+.cal .ev .body .tag.c{background:#0a1a0a;color:#aaddaa;border:1px solid #2a4a2a;}
+
+/* ARHIVĂ GITHUB */
+.gh{background:#0a0a0a;border:1px solid #333;padding:18px;margin-bottom:14px;}
+.gh h3{font-family:'Playfair Display',serif;font-size:18px;color:var(--wh);margin-bottom:9px;display:flex;align-items:center;gap:9px;}
+.gh p{font-size:13px;color:var(--gr);line-height:1.8;margin-bottom:9px;}
+.gh .ghlink{display:inline-block;background:#222;border:1px solid #444;padding:9px 14px;font-family:'Source Sans 3',monospace;font-size:12px;color:#aaddaa;margin:6px 6px 6px 0;transition:all .2s;}
+.gh .ghlink:hover{background:#333;color:#fff;}
+.gh .ghlink::before{content:"⌥ ";color:#888;}
+
+/* PULSE */
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;}
+  .hm{padding-right:0;border-right:none;border-bottom:1px solid var(--bd);padding-bottom:16px;}
+  .hm p{column-count:1;}
+  .hs{padding-left:0;padding-top:14px;}
+  .srow{grid-template-columns:1fr 1fr;}
+  .ffg{grid-template-columns:1fr;}
+  .cg{grid-template-columns:1fr 1fr;}
+  .fgrid{grid-template-columns:1fr;}
+}
+@media(max-width:600px){
+  .tbi{flex-direction:column;gap:4px;text-align:center;}
+  .mast{padding:10px 0 8px;}
+  .mast h1{font-size:30px;letter-spacing:-1px;}
+  .msub{font-size:9px;}
+  nav a{padding:10px 9px;font-size:10px;}
+  .himg{height:140px;font-size:34px;}
+  .srow{grid-template-columns:1fr;}
+  .cg{grid-template-columns:1fr;}
+  .sd h2{font-size:14px;}
+  .dt{display:block;overflow-x:auto;}
+  .ffg{grid-template-columns:1fr;}
+  .fbot{flex-direction:column;text-align:center;}
+  .mw{padding:0 10px;}
+  #map-sez{height:280px;}
+  .ss{grid-template-columns:repeat(2,1fr);}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="tbi">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+      <span class="tdate" id="tdate">joi, 14 mai 2026</span>
+      <span class="ttemp">☁ <span id="ttemp">8°C</span> · Petroșani</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+      <a href="file:///C:/Users/Acer/Downloads/gimpele-platforma%20(1).html#" onclick="showPage(&#39;home&#39;,this)">Acasă</a>
+      <a href="file:///C:/Users/Acer/Downloads/gimpele-platforma%20(1).html#" onclick="showPage(&#39;contact&#39;,this)">Contact</a>
+      <a href="file:///C:/Users/Acer/Downloads/gimpele-platforma%20(1).html#" onclick="showPage(&#39;despre&#39;,this)">Despre Noi</a>
+    </div>
+  </div>
+</div>
+
+<!-- MASTHEAD -->
+<div class="mast">
+  <div style="max-width:1200px;margin:0 auto;padding:0 20px;">
+    <div class="mflag">Platformă de Informare Independentă · Valea Jiului · Petroșani</div>
+    <h1>Gimpele <span>de Petroșani</span></h1>
+    <div class="msub">„Adevărul care deranjează" · <span>Informare · Investigație · Transparență</span></div>
+  </div>
+</div>
+
+<!-- REPLICA -->
+<div class="rep">
+  <div class="rep-i">
+    <span>⚖ DREPT LA REPLICĂ — Orice persoană menționată are dreptul la replică.</span>
+    <em>redactie@gimpeledepetrosani.ro</em>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="ni">
+    <a href="file:///C:/Users/Acer/Downloads/gimpele-platforma%20(1).html#" class="active" onclick="showPage(&#39;home&#39;,this)">Acasă</a>
+    <a href="file:///C:/Users/Acer/Downloads/gimpele-platforma%20(1).html#" onclick="showPage(&#39;investigatii&#39;,this)">Investigații</a>
+    <a href="file:///C:/Users/Acer/Downloads/gimpele-platforma%20(1).html#" onclick="showPage(&#39;contracte&#39;,this)">Contracte &amp; Bani</a>
+    <a href="file:///C:/Users/Acer/Downloads/gimpele-platforma%20(1).html#" onclick="showPage(&#39;sesizari&#39;,this)">Sesizări Cetățeni</a>
+    <a href="file:///C:/Users/Acer/Downloads/gimpele-platforma%20(1).html#" onclick="showPage(&#39;hotarari&#39;,this)">Hotărâri Consiliu</a>
+    <a href="file:///C:/Users/Acer/Downloads/gimpele-platforma%20(1).html#" onclick="showPage(&#39;avere&#39;,this)">Declarații Avere</a>
+    <a href="file:///C:/Users/Acer/Downloads/gimpele-platforma%20(1).html#" onclick="showPage(&#39;drepturi&#39;,this)">Drepturile Tale</a>
+    <a href="file:///C:/Users/Acer/Downloads/gimpele-platforma%20(1).html#" onclick="showPage(&#39;raspunsuri&#39;,this)">Răspunsuri Primite</a>
+    <a href="file:///C:/Users/Acer/Downloads/gimpele-platforma%20(1).html#" onclick="showPage(&#39;calendar&#39;,this)">Calendar Consiliu</a>
+    <a href="file:///C:/Users/Acer/Downloads/gimpele-platforma%20(1).html#" onclick="showPage(&#39;arhiva&#39;,this)">Arhivă Documente</a>
+    <a href="file:///C:/Users/Acer/Downloads/gimpele-platforma%20(1).html#" onclick="showPage(&#39;contact&#39;,this)">Contact</a>
+    <a href="file:///C:/Users/Acer/Downloads/gimpele-platforma%20(1).html#" onclick="showPage(&#39;despre&#39;,this)">Despre Noi</a>
+  </div>
+</nav>
+
+<!-- BREAKING -->
+<div class="bbar">
+  <span class="blbl">INVESTIGAȚII</span>
+  <div class="tw"><div class="tk">
+    <span>Contract 2M lei — firmă fondată cu 3 zile înainte de licitație</span>
+    <span>Primarul ignoră 14 cereri de informații publice — termen legal depășit</span>
+    <span>Stradă reabilitată cu 980.000 lei în 2023 — degradată complet în 2024</span>
+    <span>Hotărâre adoptată în ședință extraordinară fără anunț public</span>
+    <span>Averea primarului — creștere de 300.000 lei într-un singur an</span>
+    <span>Contract 2M lei — firmă fondată cu 3 zile înainte de licitație</span>
+    <span>Primarul ignoră 14 cereri de informații publice — termen legal depășit</span>
+    <span>Stradă reabilitată cu 980.000 lei în 2023 — degradată complet în 2024</span>
+    <span>Hotărâre adoptată în ședință extraordinară fără anunț public</span>
+    <span>Averea primarului — creștere de 300.000 lei într-un singur an</span>
+  </div></div>
+</div>
+
+<div class="mw">
+
+<!-- ══ ACASĂ ══ -->
+<div id="page-home" class="page active">
+  <div class="aib" style="margin-top:18px;">
+    <div class="aih"><span class="aibdg">REZUMAT AI</span><span class="ait">Azi · 10:00</span></div>
+    <h3>Ce s-a întâmplat în Petroșani în această dimineață</h3>
+    <p>Consiliul Local a publicat ordinea de zi pentru ședința extraordinară de joi. Pe agendă — un contract nou de 1.5 milioane lei. De asemenea, pe SEAP au apărut 3 achiziții directe totalizând 180.000 lei, atribuite aceleiași firme care a câștigat și contractul din ianuarie. Platforma noastră monitorizează și va publica analiza completă.</p>
+  </div>
+
+  <div class="hero">
+    <div class="hm">
+      <span class="sl">Investigație Principală</span>
+      <h2>Banii publici ai Petroșaniului — cine câștigă contractele primăriei în ultimii 10 ani</h2>
+      <div class="hdeck">Analiza completă a 47 de contracte arată un pattern îngrijorător — aceleași firme, aceiași oameni, același sistem.</div>
+      <div class="byl">Platforma Gimpele de Petroșani</div>
+      <div class="atm">Azi, 09:00</div>
+      <div class="himg">🔍</div>
+      <p>Conform datelor publice de pe SEAP, Primăria Petroșani a atribuit în 2024 contracte în valoare de peste 15 milioane de lei. Analiza beneficiarilor arată că mai multe firme câștigătoare au conexiuni directe cu factorul politic local. Platforma noastră a solicitat clarificări oficiale — niciun răspuns în termenul legal de 30 de zile.</p>
+    </div>
+    <div class="hs">
+      <span class="sl" style="display:block;margin-bottom:10px;">Ultimele Știri</span>
+      <div class="si" onclick="showPage(&#39;hotarari&#39;)"><div class="sl">Hotărâri</div><h3>3 hotărâri noi — una fără dezbatere publică</h3><p>Ședință extraordinară anunțată cu 24 ore înainte.</p></div>
+      <div class="si" onclick="showPage(&#39;contracte&#39;)"><div class="sl">Contracte</div><h3>Achiziție directă 180.000 lei — aceeași firmă, a 3-a oară luna aceasta</h3><p>Posibilă fragmentare pentru a evita licitația.</p></div>
+      <div class="si" onclick="showPage(&#39;sesizari&#39;)"><div class="sl">Sesizare</div><h3>Iluminat nefuncțional Cartier 9 Mai — 3 luni nerezolvat</h3><p>Cetățenii nu au primit niciun răspuns.</p></div>
+      <div class="si" onclick="showPage(&#39;avere&#39;)"><div class="sl">Avere</div><h3>Declarații avere 2024 — averea primarului +300.000 lei</h3><p>Comparație completă publicată.</p></div>
+    </div>
+  </div>
+
+  <div class="sd"><h2>Cifre care vorbesc</h2><div class="ln"></div></div>
+  <div class="srow">
+    <div class="sb"><div class="sbl">Contracte Monitorizate 2024</div><div class="sbv">47</div><div class="sbd">Atribuite de Primăria Petroșani</div></div>
+    <div class="sb"><div class="sbl">Valoare Totală</div><div class="sbv">15.3M</div><div class="sbd">Lei din banii cetățenilor</div></div>
+    <div class="sb"><div class="sbl">Cereri Ignorate</div><div class="sbv">14</div><div class="sbd">Informații publice fără răspuns</div></div>
+  </div>
+
+  <div class="sd"><h2>Ultimele Hotărâri Consiliu</h2><div class="ln"></div></div>
+  <table class="dt">
+    <thead><tr><th>Nr.</th><th>Data</th><th>Titlu</th><th>Vot</th><th>Sursă</th></tr></thead>
+    <tbody>
+      <tr><td>HCL 118</td><td>20.10.2024</td><td>Contract asociere SC Verde Parc</td><td>10/3</td><td><a class="src gov" target="_blank" href="https://primariapetrosani.ro/hcl">PMP</a> <a class="src" target="_blank" href="https://e-licitatie.ro/">SEAP</a></td></tr>
+      <tr><td>HCL 102</td><td>05.09.2024</td><td>Aprobare PUZ zona industrială</td><td>12/1</td><td><a class="src gov" target="_blank" href="https://primariapetrosani.ro/hcl">PMP</a></td></tr>
+      <tr><td>HCL 89</td><td>10.07.2024</td><td>Buget rectificat Q2</td><td>11/2</td><td><a class="src gov" target="_blank" href="https://primariapetrosani.ro/buget">PMP</a></td></tr>
+    </tbody>
+  </table>
+  <div class="srclist">
+    <b>Surse oficiale</b>
+    PMP = Primăria Petroșani · SEAP = Sistemul Electronic de Achiziții Publice · ONRC = Oficiul Național al Registrului Comerțului · ANI = Agenția Națională de Integritate · Portal Just.ro = dosare juridice publice
+  </div>
+
+  <div class="sd"><h2>Investigații Recente</h2><div class="ln"></div></div>
+  <div class="cg">
+    <div class="card" onclick="showPage(&#39;investigatii&#39;)"><div class="ci">📋</div><div class="cb"><span class="sl">Investigație</span><h3>Licitație câștigată de firma rudei unui consilier</h3><p>Contract 1.2M lei — singura ofertă depusă.</p><span class="rm">Citește →</span></div></div>
+    <div class="card" onclick="showPage(&#39;contracte&#39;)"><div class="ci">💰</div><div class="cb"><span class="sl">Bani Publici</span><h3>Top firme — 10 ani de contracte cu primăria</h3><p>Cine a luat cei mai mulți bani și ce legătură au cu puterea.</p><span class="rm">Citește →</span></div></div>
+    <div class="card" onclick="showPage(&#39;sesizari&#39;)"><div class="ci">📸</div><div class="cb"><span class="sl">Sesizare</span><h3>Stradă reabilitată în 2023 — degradată complet în 2024</h3><p>Cetățenii au trimis fotografii. Contractul: 980.000 lei.</p><span class="rm">Citește →</span></div></div>
+  </div>
+
+  <div class="aib">
+    <div class="aih"><span class="aibdg">REZUMAT AI</span><span class="ait">Ieri · 19:00</span></div>
+    <h3>Rezumatul serii — ce a fost important ieri</h3>
+    <p>Ședința Consiliului Local s-a încheiat după 4 ore de dezbateri. Au fost adoptate 5 hotărâri, dintre care una privind un contract de 650.000 lei a stârnit controverse. Trei consilieri au votat împotrivă invocând lipsa de transparență. Analiza completă este disponibilă în secțiunea Hotărâri Consiliu.</p>
+  </div>
+
+  <div id="hsez" style="display:none;">
+    <div class="sd"><h2>Sesizări Noi de la Cetățeni</h2><div class="ln"></div></div>
+    <div id="hsezg" class="cg"></div>
+  </div>
+</div>
+
+<!-- ══ INVESTIGAȚII ══ -->
+<div id="page-investigatii" class="page">
+  <div class="sd" style="margin-top:18px;"><h2>Investigații</h2><div class="ln"></div></div>
+  <div style="background:#0a1a0a;border:1px solid #2a4a2a;padding:12px 14px;margin-bottom:14px;">
+    <div style="font-size:10px;font-weight:700;letter-spacing:2px;color:#aaddaa;margin-bottom:8px;">⚙ INDICATORI MONITORIZAȚI AUTOMAT</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px;">
+      <div style="font-size:12px;color:var(--gr);">▸ Firmă nou-înființată cu primul contract</div>
+      <div style="font-size:12px;color:var(--gr);">▸ Aceeași persoană la mai multe firme</div>
+      <div style="font-size:12px;color:var(--gr);">▸ Firmă cu dosare pe portal.just.ro</div>
+      <div style="font-size:12px;color:var(--gr);">▸ Contracte multiple sub pragul de licitație</div>
+    </div>
+    <div style="font-size:11px;color:var(--gr2);margin-top:9px;font-style:italic;">Indicatori automați din date publice — nu reprezintă acuzații, ci puncte care merită verificate. Fiecare poate avea explicații legitime.</div>
+  </div>
+
+  <div class="arb">
+    <h3>Conexiuni Identificate — Firme &amp; Funcții Publice</h3>
+    <div style="font-size:11px;color:var(--gr2);margin-bottom:12px;">Date din surse publice — ONRC (Oficiul Registrului Comerțului), SEAP (Achiziții Publice), declarații avere ANI. Fiecare conexiune e verificabilă prin click pe sursă.</div>
+    <div style="line-height:2.4;text-align:left;max-width:780px;margin:0 auto;">
+      <div style="margin-bottom:8px;">
+        <span class="rn rnr">Primar municipiu</span><span class="rl">→</span><span class="rn">SC Construct XYZ SRL</span><span class="rl">→</span><span class="rn">Ion Popescu (asociat)</span>
+        <a class="src" target="_blank" href="https://www.onrc.ro/">ONRC</a>
+        <a class="src gov" target="_blank" href="https://www.integritate.eu/">ANI</a>
+      </div>
+      <div style="margin-bottom:8px;">
+        <span class="rn rnr">Consilier Local</span><span class="rl">→</span><span class="rn">SC Drumuri Valle SRL</span><span class="rl">→</span><span class="rn">Gheorghe Ionescu (frate, sursă declarație avere)</span>
+        <a class="src" target="_blank" href="https://www.onrc.ro/">ONRC</a>
+        <a class="src gov" target="_blank" href="https://www.integritate.eu/">ANI</a>
+      </div>
+      <div style="margin-bottom:8px;">
+        <span class="rn rnr">Viceprimar</span><span class="rl">→</span><span class="rn">SC Verde Parc SRL</span><span class="rl">→</span><span class="rn">Maria Popa (soție, declarație avere)</span>
+        <a class="src" target="_blank" href="https://www.onrc.ro/">ONRC</a>
+        <a class="src gov" target="_blank" href="https://www.integritate.eu/">ANI</a>
+      </div>
+    </div>
+    <div style="background:#0a1a0a;border:1px solid #2a4a2a;padding:9px 12px;margin-top:14px;font-size:11px;color:#aaddaa;line-height:1.7;text-align:left;">
+      <b style="color:#fff;letter-spacing:1px;text-transform:uppercase;font-size:9px;">Notă metodologică:</b><br>
+      Platforma prezintă conexiuni de fapt din baze de date publice. Nu afirmăm că aceste conexiuni constituie infracțiuni — doar că existența lor merită cunoscută public, conform Legii 161/2003 privind conflictul de interese. Orice persoană menționată poate solicita drept la replică la <em>redactie@gimpeledepetrosani.ro</em>.
+    </div>
+  </div>
+
+  <div class="cg">
+    <div class="card"><div class="ci">🔍</div><div class="cb"><span class="sl">Investigație</span><h3>Contractele primăriei — analiza completă 2015-2024</h3><p>150M lei, 200+ firme. Cine a câștigat cel mai mult în 10 ani.</p><span class="rm">Citește →</span></div></div>
+    <div class="card"><div class="ci">📁</div><div class="cb"><span class="sl">Documente</span><h3>14 cereri informații publice — toate fără răspuns</h3><p>Primarul refuză sistematic să răspundă în termenul legal.</p><span class="rm">Citește →</span></div></div>
+    <div class="card"><div class="ci">🏗</div><div class="cb"><span class="sl">Comparație</span><h3>Prețuri Petroșani vs alte orașe — cât costă un km de asfalt</h3><p>Petroșani plătește cu 40% mai mult decât Deva pentru aceleași lucrări.</p><span class="rm">Citește →</span></div></div>
+    <div class="card"><div class="ci">🔒</div><div class="cb"><span class="sl">Documente Anonime</span><h3>Trimite documente în siguranță — sistem SecureDrop</h3><p>Fără nume, fără IP, complet anonim și criptat.</p><span class="rm">Trimite →</span></div></div>
+    <div class="card"><div class="ci">💸</div><div class="cb"><span class="sl">Fonduri Europene</span><h3>Ce fonduri europene a accesat primăria și cum au fost cheltuiți</h3><p>Verificare automată proiecte europene și stadiul implementării.</p><span class="rm">Citește →</span></div></div>
+    <div class="card"><div class="ci">🏦</div><div class="cb"><span class="sl">ANAF</span><h3>Firmele câștigătoare — datorii la stat și cazier fiscal</h3><p>Câte firme cu contracte publice au și datorii la ANAF.</p><span class="rm">Citește →</span></div></div>
+  </div>
+</div>
+
+<!-- ══ CONTRACTE ══ -->
+<div id="page-contracte" class="page">
+  <div class="sd" style="margin-top:18px;"><h2>Contracte &amp; Bani Publici</h2><div class="ln"></div></div>
+  <div class="srow">
+    <div class="sb"><div class="sbl">Total 10 ani</div><div class="sbv">~150M</div><div class="sbd">Lei contracte 2015-2024</div></div>
+    <div class="sb"><div class="sbl">Achiziții Directe</div><div class="sbv">800+</div><div class="sbd">Tranzacții fără licitație</div></div>
+    <div class="sb"><div class="sbl">Firme Beneficiare</div><div class="sbv">87</div><div class="sbd">Companii cu bani publici</div></div>
+  </div>
+
+  <div class="sd"><h2>Licitații Publice 2015–2024</h2><div class="ln"></div></div>
+  <table class="dt">
+    <thead><tr><th>Firmă</th><th>Total 10 ani</th><th>Nr. Contracte</th><th>Ultimul</th><th>Surse</th></tr></thead>
+    <tbody>
+      <tr><td>SC Construct XYZ SRL</td><td class="v">12.400.000 lei</td><td>18</td><td>Ian 2024</td><td><a class="src" target="_blank" href="https://e-licitatie.ro/">SEAP</a> <a class="src" target="_blank" href="https://www.onrc.ro/">ONRC</a></td></tr>
+      <tr><td>SC Drumuri Valle SRL</td><td class="v">9.800.000 lei</td><td>14</td><td>Mar 2024</td><td><a class="src" target="_blank" href="https://e-licitatie.ro/">SEAP</a> <a class="src" target="_blank" href="https://www.onrc.ro/">ONRC</a></td></tr>
+      <tr><td>SC Verde Parc SRL</td><td class="v">7.200.000 lei</td><td>11</td><td>Apr 2024</td><td><a class="src" target="_blank" href="https://e-licitatie.ro/">SEAP</a> <a class="src" target="_blank" href="https://www.onrc.ro/">ONRC</a></td></tr>
+      <tr><td>SC Iluminat Public SRL</td><td class="v">6.100.000 lei</td><td>9</td><td>Iun 2024</td><td><a class="src" target="_blank" href="https://e-licitatie.ro/">SEAP</a> <a class="src" target="_blank" href="https://www.onrc.ro/">ONRC</a></td></tr>
+      <tr><td>SC IT Solutions SRL</td><td class="v">4.300.000 lei</td><td>7</td><td>Mai 2024</td><td><a class="src" target="_blank" href="https://e-licitatie.ro/">SEAP</a> <a class="src" target="_blank" href="https://www.onrc.ro/">ONRC</a></td></tr>
+    </tbody>
+  </table>
+  <div class="srclist">
+    <b>Verifică tu însuți</b>
+    Toate datele sunt extrase din SEAP (<a href="https://e-licitatie.ro/" target="_blank">e-licitatie.ro</a>) — sistemul electronic oficial al achizițiilor publice din România. Pentru fiecare firmă, ONRC (<a href="https://www.onrc.ro/" target="_blank">onrc.ro</a>) afișează administratorul, asociații și capitalul social.
+  </div>
+
+  <div class="sd"><h2>Achiziții Directe — sub pragul de licitație publică</h2><div class="ln"></div></div>
+  <p style="font-size:12px;color:var(--gr2);margin-bottom:10px;">Conform Legii 98/2016, achizițiile sub 100.000 EUR pot fi atribuite direct, fără licitație publică. Platforma monitorizează aceste achiziții pentru transparență — toate datele sunt din SEAP.</p>
+  <table class="dt">
+    <thead><tr><th>Firmă</th><th>Obiect</th><th>Valoare</th><th>Data</th><th>Surse</th></tr></thead>
+    <tbody>
+      <tr><td>SC Servicii Valle SRL</td><td>Servicii curățenie</td><td class="v">85.000 lei</td><td>Feb 2024</td><td><a class="src" target="_blank" href="https://e-licitatie.ro/">SEAP</a> <a class="src" target="_blank" href="https://www.onrc.ro/">ONRC</a></td></tr>
+      <tr><td>SC Print &amp; Co SRL</td><td>Materiale tipărite</td><td class="v">42.000 lei</td><td>Mar 2024</td><td><a class="src" target="_blank" href="https://e-licitatie.ro/">SEAP</a> <a class="src" target="_blank" href="https://www.onrc.ro/">ONRC</a></td></tr>
+      <tr><td>SC Events Petroșani SRL</td><td>Organizare eveniment</td><td class="v">78.000 lei</td><td>Apr 2024</td><td><a class="src" target="_blank" href="https://e-licitatie.ro/">SEAP</a> <a class="src" target="_blank" href="https://www.onrc.ro/">ONRC</a></td></tr>
+      <tr><td>SC Consult Pro SRL</td><td>Consultanță juridică</td><td class="v">95.000 lei</td><td>Mai 2024</td><td><a class="src" target="_blank" href="https://e-licitatie.ro/">SEAP</a> <a class="src" target="_blank" href="https://www.onrc.ro/">ONRC</a></td></tr>
+    </tbody>
+  </table>
+
+  <div class="sd"><h2>Profil Complet Firmă — Date Publice Verificabile</h2><div class="ln"></div></div>
+  <div class="fcard">
+    <h3>SC Construct XYZ SRL — Dosar din surse oficiale <a class="src lg" target="_blank" href="https://www.onrc.ro/">ONRC</a></h3>
+    <div class="fgrid">
+      <div class="ff"><div class="fk">CUI</div><div class="fv">RO12345678 <a class="src" target="_blank" href="https://www.onrc.ro/">verifică</a></div></div>
+      <div class="ff"><div class="fk">Data înființării</div><div class="fv">15 Martie 2008</div></div>
+      <div class="ff"><div class="fk">Administrator</div><div class="fv">Ion Popescu</div></div>
+      <div class="ff"><div class="fk">Capital social</div><div class="fv">200 lei</div></div>
+      <div class="ff"><div class="fk">Cifră afaceri 2023</div><div class="fv">4.200.000 lei <a class="src" target="_blank" href="https://www.mfinante.gov.ro/pjuridice.html">MFP</a></div></div>
+      <div class="ff"><div class="fk">Angajați declarați</div><div class="fv">12</div></div>
+      <div class="ff"><div class="fk">Total încasat primărie</div><div class="fv" style="color:var(--red);">12.400.000 lei <a class="src" target="_blank" href="https://e-licitatie.ro/">SEAP</a></div></div>
+      <div class="ff"><div class="fk">Datorii ANAF</div><div class="fv" style="color:#ff6b6b;">45.000 lei <a class="src" target="_blank" href="https://www.anaf.ro/">ANAF</a></div></div>
+    </div>
+    <div style="background:#0a0a1a;border:1px solid #1a1a44;padding:10px 13px;margin-top:10px;">
+      <div style="font-size:10px;font-weight:700;letter-spacing:2px;color:#8888ff;margin-bottom:6px;">DOSARE — PORTAL JUSTIȚIE <a class="src" target="_blank" href="https://portal.just.ro/">verifică pe portal.just.ro</a></div>
+      <div style="font-size:12px;color:var(--gr);line-height:1.9;">▸ Dosar 1234/2022 — Litigiu comercial — în curs<br>▸ Dosar 567/2021 — Neachitare salarii — finalizat<br>▸ Dosar 890/2020 — Contestație licitație — respinsă</div>
+    </div>
+    <div style="background:#0a1a0a;border:1px solid #2a4a2a;padding:10px 13px;margin-top:8px;">
+      <div style="font-size:10px;font-weight:700;letter-spacing:2px;color:#aaddaa;margin-bottom:6px;">REZUMAT FAPTIC</div>
+      <div style="font-size:12px;color:var(--gr);line-height:1.9;">
+        Firma a încasat din contracte cu Primăria Petroșani în 10 ani o sumă echivalentă cu de 60 de ori capitalul social declarat. Are 12 angajați și datorii la ANAF. Aceste date sunt din surse publice oficiale și nu constituie acuzație — orice persoană vizată are drept la replică.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SESIZĂRI ══ -->
+<div id="page-sesizari" class="page">
+  <div class="sd" style="margin-top:18px;"><h2>Sesizări Cetățeni</h2><div class="ln"></div></div>
+
+  <div class="fb" style="max-width:660px;">
+    <h3>Trimite o Sesizare Anonimă</h3>
+    <div class="fn">🔒 100% anonim — nu colectăm nume, email sau adresă IP.</div>
+    <div class="fg">
+      <label>Tip Problemă</label>
+      <select id="sez-tip">
+        <option value="">— Selectează —</option>
+        <option value="groapa">🕳 Groapă / Stradă deteriorată</option>
+        <option value="copac">🌳 Copac căzut / Vegetație periculoasă</option>
+        <option value="iluminat">💡 Iluminat public nefuncțional</option>
+        <option value="abuz">⚠ Abuz administrativ</option>
+        <option value="risipa">💰 Risipă bani publici</option>
+        <option value="licitatie">📋 Neregulă licitație</option>
+        <option value="altele">📌 Altele</option>
+      </select>
+    </div>
+    <div class="fg">
+      <label>Localizare GPS</label>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+        <button class="btnr" onclick="getGPS()" id="btn-gps">📍 Localizează-mă Automat</button>
+        <span id="gps-st" style="font-size:12px;color:var(--gr2);">sau introdu adresa manual</span>
+      </div>
+      <div class="gpsnot" id="gpsnot">
+        <p>⚠ GPS-ul nu este activ. Activează localizarea pe telefonul tău:</p>
+        <ul>
+          <li><strong>Android:</strong> Setări → Localizare → Activează</li>
+          <li><strong>iPhone:</strong> Setări → Confidențialitate → Servicii localizare → Activează</li>
+        </ul>
+        <button class="btng" style="margin-top:8px;" onclick="getGPS()">Am activat — Încearcă din nou</button>
+      </div>
+      <input type="text" id="sez-loc" placeholder="ex: Strada Unirii nr. 10..." style="margin-top:8px;">
+    </div>
+    <div class="ctinfo" id="ctinfo">
+      <div style="font-size:10px;font-weight:700;letter-spacing:2px;color:var(--gl);margin-bottom:7px;">✔ GĂSIT ÎN BAZA DE DATE</div>
+      <div id="ctdet" style="font-size:13px;color:var(--gr);line-height:1.8;"></div>
+    </div>
+    <div class="fg">
+      <label>Foto / Video — direct cu camera telefonului</label>
+      <input type="file" id="sez-foto" accept="image/*,video/*" capture="environment" style="font-size:13px;padding:8px;color:var(--gr);">
+      <div style="font-size:11px;color:var(--gr2);margin-top:3px;">Apasă și fă poza direct din browser</div>
+    </div>
+    <div class="fg">
+      <label>Descriere</label>
+      <textarea id="sez-desc" placeholder="Descrie problema în câteva cuvinte..."></textarea>
+    </div>
+    <button class="btnr" onclick="submitSez()">✦ Trimite Sesizarea</button>
+  </div>
+
+  <div class="sd"><h2>Harta Sesizărilor — Petroșani</h2><div class="ln"></div></div>
+  <div class="mleg">
+    <div class="mli"><div class="mld" style="background:#cc0000;"></div>Groapă</div>
+    <div class="mli"><div class="mld" style="background:#4caf50;"></div>Copac</div>
+    <div class="mli"><div class="mld" style="background:#ffaa00;"></div>Iluminat</div>
+    <div class="mli"><div class="mld" style="background:#9c27b0;"></div>Abuz</div>
+    <div class="mli"><div class="mld" style="background:#2196f3;"></div>Risipă</div>
+    <div class="mli"><div class="mld" style="background:#888;"></div>Altele</div>
+  </div>
+  <div id="map-sez"></div>
+
+  <div class="sd"><h2>Statistici Sesizări</h2><div class="ln"></div></div>
+  <div class="ss">
+    <div class="ssi"><div class="ico">🕳</div><div class="num" id="c-gr">2</div><div class="lbl">Gropi</div></div>
+    <div class="ssi"><div class="ico">🌳</div><div class="num" id="c-co">0</div><div class="lbl">Copaci</div></div>
+    <div class="ssi"><div class="ico">💡</div><div class="num" id="c-il">1</div><div class="lbl">Iluminat</div></div>
+    <div class="ssi"><div class="ico">⚠</div><div class="num" id="c-ab">0</div><div class="lbl">Abuzuri</div></div>
+    <div class="ssi"><div class="ico">💰</div><div class="num" id="c-ri">0</div><div class="lbl">Risipă</div></div>
+    <div class="ssi"><div class="ico">📋</div><div class="num" id="c-to">3</div><div class="lbl">Total</div></div>
+  </div>
+
+  <div class="sd"><h2>Sesizări Publicate</h2><div class="ln"></div></div>
+  <div id="sez-list" class="cg">
+    <div class="card"><div class="ci">🕳</div><div class="cb"><span class="sl">Groapă</span><h3>Str. Mihai Viteazu — ignorată 2 ani</h3><p>Contractul de reabilitare: 980.000 lei · SC Drumuri Valle SRL · 2022</p><span class="rm">Vezi →</span></div></div>
+    <div class="card"><div class="ci">💡</div><div class="cb"><span class="sl">Iluminat</span><h3>Cartier 9 Mai — nefuncțional 3 luni</h3><p>Contract iluminat: 2.100.000 lei · SC Iluminat Public SRL · 2023</p><span class="rm">Vezi →</span></div></div>
+    <div class="card"><div class="ci">🕳</div><div class="cb"><span class="sl">Groapă</span><h3>Str. Unirii — asfalt degradat la 6 luni</h3><p>Contract: 1.200.000 lei · SC Construct XYZ SRL · 2023</p><span class="rm">Vezi →</span></div></div>
+  </div>
+</div>
+
+<!-- ══ HOTĂRÂRI ══ -->
+<div id="page-hotarari" class="page">
+  <div class="sd" style="margin-top:18px;"><h2>Hotărâri Consiliu Local</h2><div class="ln"></div></div>
+  <div style="background:#1a0000;border:1px solid #440000;padding:12px 14px;margin-bottom:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+    <div style="width:10px;height:10px;background:var(--red);border-radius:50%;animation:pulse 1s infinite;flex-shrink:0;"></div>
+    <div><div style="font-size:12px;font-weight:700;color:var(--red);">LIVE — Următoarea ședință</div><div style="font-size:13px;color:var(--gr);">Joi, 28 Noiembrie 2024 · ora 14:00</div></div>
+    <button class="btnr" style="margin-left:auto;" onclick="showNotif(&#39;Streamul live va fi disponibil în ziua ședinței!&#39;)">▶ Urmărește Live</button>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-bottom:14px;">
+    <div style="background:var(--bg2);border:1px solid var(--bd);padding:9px;text-align:center;cursor:pointer;font-size:12px;color:var(--gr);">💰 Buget</div>
+    <div style="background:var(--bg2);border:1px solid var(--bd);padding:9px;text-align:center;cursor:pointer;font-size:12px;color:var(--gr);">🏠 Imobile</div>
+    <div style="background:var(--bg2);border:1px solid var(--bd);padding:9px;text-align:center;cursor:pointer;font-size:12px;color:var(--gr);">🏗 Infrastructură</div>
+    <div style="background:var(--bg2);border:1px solid var(--bd);padding:9px;text-align:center;cursor:pointer;font-size:12px;color:var(--gr);">👥 Social</div>
+    <div style="background:var(--bg2);border:1px solid var(--bd);padding:9px;text-align:center;cursor:pointer;font-size:12px;color:var(--gr);">📋 Administrativ</div>
+    <div style="background:var(--bg2);border:1px solid var(--bd);padding:9px;text-align:center;cursor:pointer;font-size:12px;color:var(--gr);">🤝 Parteneriate</div>
+    <div style="background:var(--bg2);border:1px solid var(--bd);padding:9px;text-align:center;cursor:pointer;font-size:12px;color:var(--gr);">⚖ Juridic</div>
+    <div style="background:var(--bg2);border:1px solid var(--bd);padding:9px;text-align:center;cursor:pointer;font-size:12px;color:var(--gr);">🌿 Mediu</div>
+    <div style="background:var(--bg2);border:1px solid var(--bd);padding:9px;text-align:center;cursor:pointer;font-size:12px;color:var(--gr);">📚 Educație</div>
+    <div style="background:#1a0000;border:1px solid #440000;padding:9px;text-align:center;cursor:pointer;font-size:12px;color:var(--red);font-weight:700;">🚨 Urgențe</div>
+  </div>
+
+  <table class="dt">
+    <thead><tr><th>Nr.</th><th>Data</th><th>Titlu</th><th>Cat.</th><th>Vot</th><th>Surse</th></tr></thead>
+    <tbody>
+      <tr><td>HCL 118</td><td>20.10.2024</td><td>Contract SC Verde Parc</td><td>🤝</td><td>10/3</td><td><a class="src gov" target="_blank" href="https://primariapetrosani.ro/hcl">PMP</a> <a class="src" target="_blank" href="https://e-licitatie.ro/">SEAP</a></td></tr>
+      <tr><td>HCL 102</td><td>05.09.2024</td><td>Aprobare PUZ industrial</td><td>🏠</td><td>12/1</td><td><a class="src gov" target="_blank" href="https://primariapetrosani.ro/hcl">PMP</a></td></tr>
+      <tr><td>HCL 89</td><td>10.07.2024</td><td>Buget rectificat Q2</td><td>💰</td><td>11/2</td><td><a class="src gov" target="_blank" href="https://primariapetrosani.ro/buget">PMP</a></td></tr>
+      <tr><td>HCL 67</td><td>22.05.2024</td><td>Atribuire teren SC Construct</td><td>🏠</td><td>9/4</td><td><a class="src gov" target="_blank" href="https://primariapetrosani.ro/hcl">PMP</a> <a class="src" target="_blank" href="https://www.onrc.ro/">ONRC</a></td></tr>
+      <tr><td>HCL 45</td><td>15.03.2024</td><td>Majorare taxe locale 15%</td><td>💰</td><td>10/3</td><td><a class="src gov" target="_blank" href="https://primariapetrosani.ro/hcl">PMP</a></td></tr>
+    </tbody>
+  </table>
+  <div class="srclist">
+    <b>Surse</b>
+    Toate hotărârile sunt publicate oficial pe site-ul Primăriei Petroșani conform Legii 52/2003 privind transparența decizională. Linkurile duc direct la documentele PDF originale.
+  </div>
+
+  <div class="sd"><h2>Statistici Consilieri</h2><div class="ln"></div></div>
+  <table class="dt">
+    <thead><tr><th>Consilier</th><th>Prezență</th><th>Voturi cu Primarul</th><th>Voturi împotrivă</th><th>Absențe</th></tr></thead>
+    <tbody>
+      <tr><td>Consilier A</td><td class="ok">95%</td><td class="w">98%</td><td>2%</td><td>1</td></tr>
+      <tr><td>Consilier B</td><td class="ok">90%</td><td class="w">95%</td><td>5%</td><td>2</td></tr>
+      <tr><td>Consilier C</td><td class="md">78%</td><td>60%</td><td class="ok">40%</td><td>4</td></tr>
+      <tr><td>Consilier D</td><td class="ok">92%</td><td>55%</td><td class="ok">45%</td><td>2</td></tr>
+      <tr><td>Consilier E</td><td class="w">45%</td><td class="w">100%</td><td>0%</td><td class="w">11</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ══ DECLARAȚII AVERE ══ -->
+<div id="page-avere" class="page">
+  <div class="sd" style="margin-top:18px;"><h2>Declarații de Avere</h2><div class="ln"></div></div>
+  <p style="font-size:13px;color:var(--gr2);margin-bottom:14px;">Toți cei obligați prin lege care locuiesc sau activează în Petroșani — monitorizați an de an.</p>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin-bottom:16px;">
+    <div style="background:var(--bg2);border:1px solid var(--bd);border-left:3px solid var(--red);padding:9px 13px;"><div style="font-size:9px;color:var(--red);font-weight:700;letter-spacing:1px;margin-bottom:3px;">ADMINISTRAȚIE LOCALĂ</div><div style="font-size:12px;color:var(--gr);">Primar, viceprimar, consilieri, secretar, directori</div></div>
+    <div style="background:var(--bg2);border:1px solid var(--bd);border-left:3px solid var(--red);padding:9px 13px;"><div style="font-size:9px;color:var(--red);font-weight:700;letter-spacing:1px;margin-bottom:3px;">INSTITUȚII PUBLICE</div><div style="font-size:12px;color:var(--gr);">Directori școli, spital, casă cultură, poliție locală</div></div>
+    <div style="background:var(--bg2);border:1px solid var(--bd);border-left:3px solid var(--red);padding:9px 13px;"><div style="font-size:9px;color:var(--red);font-weight:700;letter-spacing:1px;margin-bottom:3px;">JUSTIȚIE</div><div style="font-size:12px;color:var(--gr);">Judecători, procurori Petroșani</div></div>
+    <div style="background:var(--bg2);border:1px solid var(--bd);border-left:3px solid var(--red);padding:9px 13px;"><div style="font-size:9px;color:var(--red);font-weight:700;letter-spacing:1px;margin-bottom:3px;">ALTE INSTITUȚII</div><div style="font-size:12px;color:var(--gr);">ITM, ANAF, DSP, Poliție, Jandarmi</div></div>
+  </div>
+
+  <table class="dt">
+    <thead><tr><th>Persoană</th><th>Funcție</th><th>2022</th><th>2023</th><th>2024</th><th>Diferență</th><th>Sursă</th></tr></thead>
+    <tbody>
+      <tr><td>Primar</td><td>Primar municipiu</td><td>380.000</td><td>450.000</td><td class="v">750.000 lei</td><td class="w">+300.000</td><td><a class="src gov" target="_blank" href="https://www.integritate.eu/">ANI</a></td></tr>
+      <tr><td>Viceprimar</td><td>Viceprimar</td><td>290.000</td><td>320.000</td><td>380.000 lei</td><td class="md">+60.000</td><td><a class="src gov" target="_blank" href="https://www.integritate.eu/">ANI</a></td></tr>
+      <tr><td>Consilier A</td><td>Consilier Local</td><td>160.000</td><td>180.000</td><td>195.000 lei</td><td class="ok">+15.000</td><td><a class="src gov" target="_blank" href="https://www.integritate.eu/">ANI</a></td></tr>
+      <tr><td>Dir. Spital</td><td>Director Spital</td><td>210.000</td><td>225.000</td><td>310.000 lei</td><td class="md">+85.000</td><td><a class="src gov" target="_blank" href="https://www.integritate.eu/">ANI</a></td></tr>
+      <tr><td>Dir. Liceu 1</td><td>Director Liceu</td><td>140.000</td><td>148.000</td><td>155.000 lei</td><td class="ok">+7.000</td><td><a class="src gov" target="_blank" href="https://www.integritate.eu/">ANI</a></td></tr>
+    </tbody>
+  </table>
+  <div class="srclist">
+    <b>Sursă oficială</b>
+    Toate datele sunt extrase din declarațiile de avere publice ale persoanelor obligate prin Legea 176/2010, publicate pe site-ul Agenției Naționale de Integritate (<a href="https://www.integritate.eu/" target="_blank">integritate.eu</a>). Diferențele de avere între ani sunt fapte calculabile din documente oficiale — nu constituie acuzație de natură penală.
+  </div>
+
+  <div class="sd"><h2>Evoluție Avere Primar 2015–2024</h2><div class="ln"></div></div>
+  <div style="background:var(--bg2);border:1px solid var(--bd);padding:16px;margin-bottom:14px;">
+    <div class="avb"><span class="an">2015</span><div class="bw"><div class="bf" style="width:18%;"></div></div><span class="bv">180.000 lei</span></div>
+    <div class="avb"><span class="an">2016</span><div class="bw"><div class="bf" style="width:20%;"></div></div><span class="bv">200.000 lei</span></div>
+    <div class="avb"><span class="an">2017</span><div class="bw"><div class="bf" style="width:22%;"></div></div><span class="bv">220.000 lei</span></div>
+    <div class="avb"><span class="an">2018</span><div class="bw"><div class="bf" style="width:25%;"></div></div><span class="bv">250.000 lei</span></div>
+    <div class="avb"><span class="an">2019</span><div class="bw"><div class="bf" style="width:28%;"></div></div><span class="bv">280.000 lei</span></div>
+    <div class="avb"><span class="an">2020</span><div class="bw"><div class="bf" style="width:30%;"></div></div><span class="bv">300.000 lei</span></div>
+    <div class="avb"><span class="an">2021</span><div class="bw"><div class="bf" style="width:34%;"></div></div><span class="bv">340.000 lei</span></div>
+    <div class="avb"><span class="an">2022</span><div class="bw"><div class="bf" style="width:38%;"></div></div><span class="bv">380.000 lei</span></div>
+    <div class="avb"><span class="an">2023</span><div class="bw"><div class="bf" style="width:45%;"></div></div><span class="bv">450.000 lei</span></div>
+    <div class="avb"><span class="an">2024</span><div class="bw"><div class="bf" style="width:75%;background:#ff4444;"></div></div><span class="bv" style="color:#ff4444;font-weight:700;">750.000 ⚠</span></div>
+  </div>
+  <p style="font-size:12px;color:var(--gr2);">* Date din declarațiile oficiale ANI — surse publice verificabile.</p>
+</div>
+
+<!-- ══ DREPTURILE TALE ══ -->
+<div id="page-drepturi" class="page">
+  <div class="sd" style="margin-top:18px;"><h2>Drepturile Tale — Pe Înțeles</h2><div class="ln"></div></div>
+  <p style="font-size:13px;color:var(--gr2);margin-bottom:14px;max-width:780px;">Ca cetățean român, ai drepturi concrete pe care administrația publică e obligată să le respecte. Le-am explicat aici în limbajul tău, nu în limbaj juridic. Fiecare e însoțit de articolul de lege și de pașii practici.</p>
+
+  <div class="dr">
+    <h3>📋 Ai dreptul la orice informație publică</h3>
+    <div class="law">Legea 544/2001 · Art. 6 · Termen: 10 zile (max. 30 pt. complexe)</div>
+    <p>Poți cere primăriei sau oricărei instituții publice <b>orice document</b> — contracte, facturi, hotărâri, rapoarte, foi de parcurs auto, salarii ale demnitarilor. Trebuie să-ți răspundă în 10 zile lucrătoare. Dacă cererea e complexă, în 30 zile, cu notificare scrisă.</p>
+    <div class="action"><b>Cum faci:</b> Trimite o cerere scrisă pe email la registratura instituției. Folosește formula: „În baza Legii 544/2001 privind liberul acces la informațiile de interes public, solicit..."</div>
+  </div>
+
+  <div class="dr">
+    <h3>📨 Ai dreptul să faci petiție și să primești răspuns</h3>
+    <div class="law">OG 27/2002 · Art. 8 · Termen: 30 zile</div>
+    <p>Pentru orice problemă administrativă (groapă, iluminat, abuz funcționar) poți trimite o petiție. Primăria e <b>obligată să răspundă în 30 zile</b>, motivat și în scris. Tăcerea = încălcare a legii și răspundere disciplinară a funcționarului.</p>
+    <div class="action"><b>Dacă nu primești răspuns în 30 zile:</b> ai dreptul să te plângi la Prefectura Hunedoara sau la Avocatul Poporului. Acestea pot dispune sancțiuni disciplinare.</div>
+  </div>
+
+  <div class="dr">
+    <h3>👥 Ai dreptul să asiști la ședințele Consiliului Local</h3>
+    <div class="law">Legea 52/2003 · Art. 7 · Anunț public obligatoriu cu 3 zile înainte</div>
+    <p>Toate ședințele Consiliului Local sunt <b>publice prin lege</b>. Ordinea de zi trebuie publicată cu cel puțin 3 zile lucrătoare înainte. Poți participa, poți să asculți, poți să-ți exprimi opinia la dezbaterea publică (pentru proiecte de hotărâre care te afectează).</p>
+    <div class="action"><b>Excepție:</b> Ședințele extraordinare pot fi convocate cu 24 ore înainte — dar tot publice. Dacă nu ești lăsat să intri, sună poliția: e infracțiune (Art. 297 CP — abuz în serviciu).</div>
+  </div>
+
+  <div class="dr">
+    <h3>📸 Ai dreptul să fotografiezi și să filmezi spațiile publice</h3>
+    <div class="law">Codul Civil · Art. 73-74 · Drept la imagine vs. spațiu public</div>
+    <p>Poți fotografia și filma <b>orice spațiu public</b> — clădiri, străzi, ședințe publice, documente afișate la primărie. Poți fotografia funcționari publici în timpul exercitării atribuțiilor (dar nu în viața privată). Nu ai voie să filmezi clandestin în spații private fără acord.</p>
+    <div class="action"><b>Atenție:</b> chiar și pentru funcționari publici, NU poți publica filmări cu sunet din birou fără acord — Art. 226 CP. Foto + audio din spațiu public deschis = OK.</div>
+  </div>
+
+  <div class="dr">
+    <h3>🔍 Ai dreptul să consulți declarațiile de avere</h3>
+    <div class="law">Legea 176/2010 · Toate sunt publice pe integritate.eu</div>
+    <p>Toți demnitarii, funcționarii de top, judecătorii, procurorii sunt obligați să depună declarații anuale de avere și interese. Toate sunt <b>publice și accesibile oricui</b>. Le poți compara între ani pentru a vedea evoluția averii.</p>
+    <div class="action"><b>Unde:</b> <a href="https://www.integritate.eu/" target="_blank" style="color:#88dd88;text-decoration:underline;">integritate.eu</a> — caută după nume sau funcție. Toate documentele sunt în PDF, descărcabile.</div>
+  </div>
+
+  <div class="dr">
+    <h3>🏗 Ai dreptul să verifici orice contract public</h3>
+    <div class="law">SEAP · Sistemul Electronic de Achiziții Publice</div>
+    <p>Toate achizițiile publice (licitații, achiziții directe peste 13.000 lei) sunt publicate pe SEAP. Poți vedea: cine a câștigat, cu ce sumă, cu ce ofertă, cu ce caiet de sarcini. Este obligație legală pentru orice instituție publică.</p>
+    <div class="action"><b>Unde:</b> <a href="https://e-licitatie.ro/" target="_blank" style="color:#88dd88;text-decoration:underline;">e-licitatie.ro</a> — secțiunea „Anunțuri publice". Caută după autoritate contractantă: „Primăria Municipiului Petroșani".</div>
+  </div>
+
+  <div class="dr">
+    <h3>⚖ Ai dreptul să verifici dosarele instanței</h3>
+    <div class="law">Legea 304/2004 · Publicitatea ședințelor de judecată</div>
+    <p>Toate dosarele de instanță (cu excepțiile prevăzute de lege — minori, viață privată) sunt publice. Poți vedea cine pe cine a dat în judecată, pentru ce, și care e stadiul.</p>
+    <div class="action"><b>Unde:</b> <a href="https://portal.just.ro/" target="_blank" style="color:#88dd88;text-decoration:underline;">portal.just.ro</a> — caută după nume, CUI, sau număr dosar. Ședințele de judecată sunt accesibile public.</div>
+  </div>
+
+  <div class="ibox" style="margin-top:14px;">
+    <strong style="color:var(--gl);">Vrei ajutor să faci o cerere?</strong><br>
+    În pagina <a onclick="showPage(&#39;sesizari&#39;)" style="color:var(--red);cursor:pointer;text-decoration:underline;">Sesizări Cetățeni</a> poți trimite o sesizare anonimă. Echipa platformei te ajută să o transformi în cerere oficială Legea 544/2001 sau petiție OG 27/2002, în limbaj juridic corect.
+  </div>
+</div>
+
+<!-- ══ RĂSPUNSURI PRIMITE ══ -->
+<div id="page-raspunsuri" class="page">
+  <div class="sd" style="margin-top:18px;"><h2>Răspunsuri &amp; Rezultate</h2><div class="ln"></div></div>
+  <p style="font-size:13px;color:var(--gr2);margin-bottom:14px;max-width:780px;">Platforma nu există doar ca să acuze. Aici arătăm și ce <b>a fost rezolvat</b> după sesizări — pentru ca alți cetățeni să vadă că presiunea publică funcționează.</p>
+
+  <div class="srow">
+    <div class="sb" style="border-left-color:var(--gl);"><div class="sbl">Sesizări trimise</div><div class="sbv" style="color:var(--gl);">23</div><div class="sbd">Către Primăria Petroșani în 2024</div></div>
+    <div class="sb" style="border-left-color:var(--gl);"><div class="sbl">Răspunsuri primite</div><div class="sbv" style="color:var(--gl);">9</div><div class="sbd">Procent: 39%</div></div>
+    <div class="sb" style="border-left-color:var(--red);"><div class="sbl">Fără răspuns</div><div class="sbv">14</div><div class="sbd">Termen legal depășit</div></div>
+  </div>
+
+  <div class="sd"><h2>✓ Rezolvate după sesizare</h2><div class="ln"></div></div>
+  <div class="rsp">
+    <div class="rh">
+      <h4>Strada Aurel Vlaicu — reparare iluminat public</h4>
+      <span class="ds">REZOLVAT în 23 zile</span>
+    </div>
+    <p>Sesizare trimisă pe 15 august 2024 — 4 stâlpi de iluminat nefuncționali. Primăria a răspuns pe 7 septembrie 2024 confirmând repararea. Verificat la fața locului pe 10 septembrie 2024.</p>
+    <div class="meta">
+      <span>Nr. înregistrare: <b>PMP/2024/18432</b></span>
+      <span>Tip: <b>Iluminat public</b></span>
+      <span>Cetățean: <b>Anonim</b></span>
+    </div>
+  </div>
+
+  <div class="rsp">
+    <div class="rh">
+      <h4>Parcul Carol — coș de gunoi distrus, înlocuit</h4>
+      <span class="ds">REZOLVAT în 18 zile</span>
+    </div>
+    <p>Sesizare cu fotografie pe 1 septembrie 2024. Răspuns oficial primit pe 19 septembrie 2024. Înlocuit pe 22 septembrie 2024.</p>
+    <div class="meta">
+      <span>Nr. înregistrare: <b>PMP/2024/19120</b></span>
+      <span>Tip: <b>Mobilier urban</b></span>
+    </div>
+  </div>
+
+  <div class="rsp">
+    <div class="rh">
+      <h4>Cerere Legea 544 — situația contractelor de salubrizare 2023</h4>
+      <span class="ds">RĂSPUNS în 9 zile</span>
+    </div>
+    <p>Cerere trimisă pe 10 octombrie 2024. Răspuns oficial cu toate contractele și sumele primit pe 19 octombrie 2024. Documentele complete sunt acum publice în Arhiva Documente.</p>
+    <div class="meta">
+      <span>Nr. înregistrare: <b>PMP/2024/20015</b></span>
+      <span>Tip: <b>Legea 544/2001</b></span>
+    </div>
+  </div>
+
+  <div class="sd"><h2>✗ Sesizări fără răspuns — termen legal depășit</h2><div class="ln"></div></div>
+
+  <div class="ign">
+    <div class="rh">
+      <h4>Strada Mihai Viteazu — groapă mare, nereparată de 2 ani</h4>
+      <span class="ds">ZIUA 67 fără răspuns</span>
+    </div>
+    <p>Sesizare însoțită de fotografii. Termen legal de răspuns depășit cu 37 zile. Plângere automată generată către Prefectura Hunedoara.</p>
+    <div class="meta">
+      <span>Nr. înregistrare: <b>PMP/2024/16205</b></span>
+      <span>Trimisă: <b>15 august 2024</b></span>
+    </div>
+  </div>
+
+  <div class="ign">
+    <div class="rh">
+      <h4>Cartier 9 Mai — iluminat nefuncțional</h4>
+      <span class="ds">ZIUA 92 fără răspuns</span>
+    </div>
+    <p>Sesizare cu fotografii și mărturii de la 12 locuitori. Niciun răspuns oficial primit. Plângere depusă la Avocatul Poporului.</p>
+    <div class="meta">
+      <span>Nr. înregistrare: <b>PMP/2024/15001</b></span>
+      <span>Trimisă: <b>20 iulie 2024</b></span>
+    </div>
+  </div>
+
+  <div class="ibox" style="margin-top:14px;border-left-color:var(--gl);">
+    <strong style="color:var(--gl);">Cum măsurăm:</strong> O sesizare e „rezolvată" doar când avem confirmare la fața locului. „Răspuns primit" = primăria a răspuns oficial, indiferent dacă a rezolvat. „Fără răspuns" = termen legal de 30 zile depășit.
+  </div>
+</div>
+
+<!-- ══ CALENDAR ══ -->
+<div id="page-calendar" class="page">
+  <div class="sd" style="margin-top:18px;"><h2>Calendar Consiliu &amp; Termene Publice</h2><div class="ln"></div></div>
+  <p style="font-size:13px;color:var(--gr2);margin-bottom:14px;max-width:780px;">Ce se decide în Petroșani săptămâna asta. Ședințele Consiliului, termenele de consultare publică, scadențele răspunsurilor primăriei — toate într-un singur loc.</p>
+
+  <div class="cal">
+    <h3>📅 Săptămâna 25 noiembrie – 1 decembrie 2024 <span class="dt">SĂPTĂMÂNA CURENTĂ</span></h3>
+    <div class="ev">
+      <div class="day"><div class="d">25</div><div class="m">LUN</div></div>
+      <div class="body">
+        <h4>Termen final consultare publică — PUZ str. Republicii</h4>
+        <p>Ultima zi pentru observații cetățeni la PUZ-ul propus. Documentația publică la sediul primăriei și pe site.</p>
+        <span class="tag t">TERMEN</span>
+      </div>
+    </div>
+    <div class="ev">
+      <div class="day"><div class="d">27</div><div class="m">MIE</div></div>
+      <div class="body">
+        <h4>Ședință ordinară Consiliu Local · ora 14:00</h4>
+        <p>Pe ordinea de zi: aprobare buget rectificat, contract servicii salubrizare, atribuire teren cartier Aeroport. Documentele complete pe site-ul PMP.</p>
+        <span class="tag h">ȘEDINȚĂ PUBLICĂ</span>
+      </div>
+    </div>
+    <div class="ev">
+      <div class="day"><div class="d">28</div><div class="m">JOI</div></div>
+      <div class="body">
+        <h4>Scadență răspuns Sesizare PMP/2024/19450</h4>
+        <p>Cerere informații Legea 544/2001 privind situația parcărilor publice. Termen legal: 10 zile lucrătoare.</p>
+        <span class="tag c">RĂSPUNS AȘTEPTAT</span>
+      </div>
+    </div>
+    <div class="ev">
+      <div class="day"><div class="d">30</div><div class="m">SÂM</div></div>
+      <div class="body">
+        <h4>Termen final petiție PMP/2024/17890</h4>
+        <p>Petiție privind starea drumurilor cartier Saturn. Termen legal de răspuns: 30 zile. Dacă nu se primește răspuns, plângere automată la Prefectura Hunedoara.</p>
+        <span class="tag t">DEADLINE LEGAL</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="cal">
+    <h3>📅 Săptămâna viitoare · 2 – 8 decembrie 2024</h3>
+    <div class="ev">
+      <div class="day"><div class="d">04</div><div class="m">MIE</div></div>
+      <div class="body">
+        <h4>Ședință extraordinară Consiliu Local · ora 10:00</h4>
+        <p>Anunțată cu 24h înainte. Subiect: aprobare urgentă fonduri europene. Conform Legii 52/2003, ședință publică — orice cetățean poate asista.</p>
+        <span class="tag h">URGENTĂ</span>
+      </div>
+    </div>
+    <div class="ev">
+      <div class="day"><div class="d">05</div><div class="m">JOI</div></div>
+      <div class="body">
+        <h4>Termen depunere observații buget 2025</h4>
+        <p>Conform Legii 273/2006, cetățenii pot face observații la proiectul de buget cu cel puțin 15 zile înainte de adoptare.</p>
+        <span class="tag t">TERMEN</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="ibox" style="border-left-color:var(--gl);">
+    <strong style="color:var(--gl);">📩 Vrei să primești calendarul săptămânal pe email?</strong><br>
+    Newsletter gratuit, în fiecare luni dimineață: ce se decide în Petroșani săptămâna asta, ce termene expiră, ce sesizări au răspuns. Trimite „CALENDAR" la <em>redactie@gimpeledepetrosani.ro</em>.
+  </div>
+</div>
+
+<!-- ══ ARHIVĂ ══ -->
+<div id="page-arhiva" class="page">
+  <div class="sd" style="margin-top:18px;"><h2>Arhivă Documente Publice</h2><div class="ln"></div></div>
+  <p style="font-size:13px;color:var(--gr2);margin-bottom:14px;max-width:780px;">Toate documentele citate pe platformă — contracte SEAP, hotărâri consiliu, declarații avere — sunt descărcate, arhivate cu timestamp și stocate într-un repository public pe GitHub. <b>Imposibil de șters</b>, gratuit accesibil pentru oricine, pentru totdeauna.</p>
+
+  <div class="gh">
+    <h3>⌥ Repository public GitHub <a class="src lg" target="_blank" href="https://github.com/gimpele-petrosani/arhiva-documente">deschide</a></h3>
+    <p>Arhiva conține peste 850 de documente PDF, structurate pe categorii și ani. Fiecare fișier are timestamp criptografic — nu poate fi modificat sau șters fără urmă.</p>
+    <a class="ghlink" target="_blank" href="https://github.com/gimpele-petrosani/arhiva-documente/tree/main/contracte-seap">/contracte-seap (412 PDF-uri)</a>
+    <a class="ghlink" target="_blank" href="https://github.com/gimpele-petrosani/arhiva-documente/tree/main/hcl">/hotarari-consiliu (256 PDF-uri)</a>
+    <a class="ghlink" target="_blank" href="https://github.com/gimpele-petrosani/arhiva-documente/tree/main/declaratii-avere">/declaratii-avere (132 PDF-uri)</a>
+    <a class="ghlink" target="_blank" href="https://github.com/gimpele-petrosani/arhiva-documente/tree/main/raspunsuri-primarie">/raspunsuri-primarie (47 PDF-uri)</a>
+    <a class="ghlink" target="_blank" href="https://github.com/gimpele-petrosani/arhiva-documente/tree/main/dosare-juridice">/dosare-juridice (29 PDF-uri)</a>
+  </div>
+
+  <div class="sd"><h2>De Ce GitHub?</h2><div class="ln"></div></div>
+  <div class="ip">
+    <div class="ibox" style="border-left-color:var(--gl);">
+      <strong style="color:var(--gl);">✓ Rezistent la cenzură</strong><br>
+      GitHub e o platformă internațională, nu poate fi închisă printr-o hotărâre judecătorească din România. Documentele rămân accesibile chiar dacă platforma noastră ar fi închisă.
+    </div>
+    <div class="ibox" style="border-left-color:var(--gl);">
+      <strong style="color:var(--gl);">✓ Imposibil de modificat</strong><br>
+      Fiecare modificare în repository (commit) e înregistrată permanent, cu timestamp și hash criptografic. Imposibil să schimbi un document fără ca toată lumea să vadă.
+    </div>
+    <div class="ibox" style="border-left-color:var(--gl);">
+      <strong style="color:var(--gl);">✓ Gratuit pentru totdeauna</strong><br>
+      Repository-uri publice GitHub sunt gratuite nelimitat. Costuri zero, durată nelimitată.
+    </div>
+    <div class="ibox" style="border-left-color:var(--gl);">
+      <strong style="color:var(--gl);">✓ Verificabil de oricine</strong><br>
+      Jurnaliști, ONG-uri, procurori — toți pot descărca, verifica și folosi documentele. Nimic ascuns.
+    </div>
+  </div>
+
+  <div class="sd"><h2>Cum poți contribui</h2><div class="ln"></div></div>
+  <div class="ip">
+    <p>Ai un document public oficial care nu e în arhivă? Trimite-l. Acceptăm numai documente oficiale verificabile — contracte SEAP, hotărâri publicate, răspunsuri oficiale la cereri Legea 544. Nu acceptăm filmări private, înregistrări audio sau materiale obținute clandestin.</p>
+    <p style="margin-top:10px;"><b>Cum trimiți:</b> Email la <em style="color:var(--red);">arhiva@gimpeledepetrosani.ro</em> cu documentul atașat și sursa oficială (link sau referință la cerere Legea 544). Verificăm autenticitatea, apoi îl adăugăm în arhivă cu credit (sau anonim, dacă preferi).</p>
+  </div>
+</div>
+
+<!-- ══ DESPRE ══ -->
+<div id="page-despre" class="page">
+  <div class="sd" style="margin-top:18px;"><h2>Despre Noi</h2><div class="ln"></div></div>
+  <div class="ip">
+    <p style="font-family:&#39;Playfair Display&#39;,serif;font-size:18px;font-style:italic;color:var(--gr);line-height:1.6;margin-bottom:16px;">"Gimpele de Petroșani" este o platformă de informare independentă, creată de cetățeni anonimi care iubesc acest oraș și vor binele comunității din Valea Jiului.</p>
+    <p>Nu avem nimic împotriva nimănui. Nu suntem afiliați niciunui partid politic și nu urmărim niciun interes personal sau financiar.</p>
+    <p>Vrem un singur lucru — să trezim Petroșaniul. Să îi facem pe cetățeni să știe ce se întâmplă cu banii lor, cu străzile lor, cu orașul lor.</p>
+    <p>Credem că un cetățean informat este un cetățean liber. Credem că administrația publică trebuie să răspundă în fața oamenilor pe care îi servește.</p>
+    <p>Suntem anonimi pentru că vrem ca mesajul să conteze — nu persoana care îl transmite.</p>
+    <div class="ibox">
+      <strong style="color:var(--red);">Principiile noastre:</strong><br>
+      ✦ Toate informațiile provin din surse publice oficiale verificabile (SEAP, ONRC, ANI, portal.just.ro, site-urile primăriilor)<br>
+      ✦ Fiecare afirmație are sursă oficială atașată — link la documentul original<br>
+      ✦ Documentele sunt arhivate pe GitHub public, imposibil de șters<br>
+      ✦ Nicio afiliere politică — prezentăm fapte, nu opinii<br>
+      ✦ Nu acuzăm penal pe nimeni — comparăm fapte din surse oficiale<br>
+      ✦ Drept la replică garantat — orice persoană menționată poate trimite răspuns care va fi publicat în 48 ore<br>
+      ✦ Anonimat garantat pentru cetățenii care sesizează<br>
+      ✦ Nu acceptăm publicitate de la firme cu contracte la primărie<br>
+      ✦ Nu acceptăm filmări clandestine, înregistrări audio din spații private, sau material obținut ilegal
+    </div>
+    <div class="ibox" style="border-left-color:var(--gl);">
+      <strong style="color:var(--gl);">Cum lucrăm — metodologia:</strong><br>
+      Verificăm fiecare informație în cel puțin 2 surse oficiale independente. Documentăm tot. Arhivăm tot. Publicăm numai fapte care pot fi verificate de orice cetățean cu acces la internet. Când există îndoieli, le marcăm explicit. Când greșim, corectăm public și ne cerem scuze.
+    </div>
+  </div>
+</div>
+
+<!-- ══ CONTACT ══ -->
+<div id="page-contact" class="page">
+  <div class="sd" style="margin-top:18px;"><h2>Contact</h2><div class="ln"></div></div>
+  <div class="ip">
+    <div class="ibox">📧 redactie@gimpeledepetrosani.ro<br>📱 Telegram: @GimpelePetrosani<br>📍 Petroșani, județul Hunedoara<br>🌐 www.gimpeledepetrosani.ro</div>
+    <div class="ibox" style="border-left-color:var(--gl);">
+      <strong style="color:var(--gl);">🔒 Confidențialitate:</strong><br>
+      ✔ Nu colectăm date personale · ✔ Nu stocăm adrese IP<br>
+      ✔ Telegram criptat · ✔ Drept la replică garantat
+    </div>
+    <h3>Trimite un Mesaj</h3>
+    <div class="fg"><label>Subiect</label><input type="text" placeholder="Subiectul mesajului..."></div>
+    <div class="fg"><label>Mesaj</label><textarea placeholder="Mesajul tău..."></textarea></div>
+    <div class="fg"><label>Email (opțional)</label><input type="text" placeholder="email@exemplu.ro"></div>
+    <button class="btnr" onclick="showNotif(&#39;Mesajul a fost trimis! Îți mulțumim.&#39;)">Trimite Mesaj</button>
+  </div>
+</div>
+
+</div><!-- end .mw -->
+
+<!-- POSITIVE TICKER -->
+<div class="pbar">
+  <span class="plbl">PETROȘANI ÎN MIȘCARE</span>
+  <div class="tw"><div class="tkp">
+    <span>Elevii Liceului Tehnologic — locul 1 la olimpiada județeană de robotică</span>
+    <span>CSM Petroșani câștigă campionatul regional de fotbal</span>
+    <span>Sportiva Ana Popescu — medalie de bronz la campionatul național de atletism</span>
+    <span>Trupa „Minerii" — premiu special la Festivalul Național de Teatru Amator</span>
+    <span>Pompierul Vasile Ionescu decorat pentru salvarea a 3 persoane</span>
+    <span>Elevul Mihai Dan — olimpic național la matematică, locul 2</span>
+    <span>Echipa de handbal juniori Petroșani — calificată la naționale</span>
+    <span>Elevii Liceului Tehnologic — locul 1 la olimpiada județeană de robotică</span>
+    <span>CSM Petroșani câștigă campionatul regional de fotbal</span>
+    <span>Sportiva Ana Popescu — medalie de bronz la campionatul național de atletism</span>
+    <span>Trupa „Minerii" — premiu special la Festivalul Național de Teatru Amator</span>
+    <span>Pompierul Vasile Ionescu decorat pentru salvarea a 3 persoane</span>
+    <span>Elevul Mihai Dan — olimpic național la matematică, locul 2</span>
+    <span>Echipa de handbal juniori Petroșani — calificată la naționale</span>
+  </div></div>
+</div>
+
+<div class="notif" id="notif"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fi">
+    <div class="ffg">
+      <div class="ffb">
+        <h3>Gimpele <span>de Petroșani</span></h3>
+        <p>Platformă de informare independentă.<br>Transparență · Investigație · Responsabilitate.<br>Din Valea Jiului, pentru cetățenii Văii Jiului.</p>
+      </div>
+      <div class="ffc">
+        <h4>Secțiuni</h4>
+        <ul>
+          <li><a href="file:///C:/Users/Acer/Downloads/gimpele-platforma%20(1).html#" onclick="showPage(&#39;investigatii&#39;)">Investigații</a></li>
+          <li><a href="file:///C:/Users/Acer/Downloads/gimpele-platforma%20(1).html#" onclick="showPage(&#39;contracte&#39;)">Contracte &amp; Bani</a></li>
+          <li><a href="file:///C:/Users/Acer/Downloads/gimpele-platforma%20(1).html#" onclick="showPage(&#39;sesizari&#39;)">Sesizări Cetățeni</a></li>
+          <li><a href="file:///C:/Users/Acer/Downloads/gimpele-platforma%20(1).html#" onclick="showPage(&#39;hotarari&#39;)">Hotărâri Consiliu</a></li>
+          <li><a href="file:///C:/Users/Acer/Downloads/gimpele-platforma%20(1).html#" onclick="showPage(&#39;avere&#39;)">Declarații Avere</a></li>
+        </ul>
+      </div>
+      <div class="ffc">
+        <h4>Pentru Cetățeni</h4>
+        <ul>
+          <li><a href="file:///C:/Users/Acer/Downloads/gimpele-platforma%20(1).html#" onclick="showPage(&#39;drepturi&#39;)">Drepturile Tale</a></li>
+          <li><a href="file:///C:/Users/Acer/Downloads/gimpele-platforma%20(1).html#" onclick="showPage(&#39;raspunsuri&#39;)">Răspunsuri Primite</a></li>
+          <li><a href="file:///C:/Users/Acer/Downloads/gimpele-platforma%20(1).html#" onclick="showPage(&#39;calendar&#39;)">Calendar Consiliu</a></li>
+          <li><a href="file:///C:/Users/Acer/Downloads/gimpele-platforma%20(1).html#" onclick="showPage(&#39;arhiva&#39;)">Arhivă Documente</a></li>
+          <li><a href="file:///C:/Users/Acer/Downloads/gimpele-platforma%20(1).html#" onclick="showPage(&#39;despre&#39;)">Despre Noi</a></li>
+          <li><a href="file:///C:/Users/Acer/Downloads/gimpele-platforma%20(1).html#" onclick="showPage(&#39;contact&#39;)">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>© 2025 Gimpele de Petroșani — Platformă de Informare Independentă</span>
+      <span>Din Valea Jiului, pentru cetățenii Văii Jiului</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// DATE
+const now = new Date();
+document.getElementById('tdate').textContent = now.toLocaleDateString('ro-RO',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+
+// NAVIGATE
+function showPage(page, el) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const t = document.getElementById('page-'+page);
+  if(t) t.classList.add('active');
+  document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));
+  if(el) el.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(page==='sesizari') initMap();
+}
+
+// MAP
+let mapInit=false, lmap, mlayer;
+let sesizari=[];
+const SC={groapa:'#cc0000',copac:'#4caf50',iluminat:'#ffaa00',abuz:'#9c27b0',risipa:'#2196f3',licitatie:'#ff9800',altele:'#888'};
+const SE={groapa:'🕳',copac:'🌳',iluminat:'💡',abuz:'⚠',risipa:'💰',licitatie:'📋',altele:'📌'};
+
+function initMap(){
+  if(mapInit) return;
+  mapInit=true;
+  lmap=L.map('map-sez').setView([45.4133,23.3706],13);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(lmap);
+  mlayer=L.layerGroup().addTo(lmap);
+  addM({lat:45.4133,lng:23.3706,tip:'groapa',loc:'Str. Mihai Viteazu',desc:'Groapă ignorată 2 ani',data:'01.10.2024'});
+  addM({lat:45.418,lng:23.375,tip:'iluminat',loc:'Cartier 9 Mai',desc:'Iluminat nefuncțional 3 luni',data:'15.09.2024'});
+  addM({lat:45.410,lng:23.368,tip:'groapa',loc:'Str. Unirii',desc:'Asfalt degradat la 6 luni',data:'20.10.2024'});
+}
+
+function addM(s){
+  if(!lmap) return;
+  const c=SC[s.tip]||'#888';
+  const icon=L.divIcon({html:`<div style="background:${c};width:14px;height:14px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 4px rgba(0,0,0,.5);"></div>`,iconSize:[14,14],iconAnchor:[7,7],className:''});
+  const m=L.marker([s.lat,s.lng],{icon});
+  m.bindPopup(`<div style="background:#222;color:#fff;padding:10px;min-width:190px;border-left:3px solid ${c};font-family:sans-serif;">
+    <div style="font-size:9px;font-weight:700;letter-spacing:1px;color:${c};margin-bottom:4px;">${s.tip.toUpperCase()}</div>
+    <div style="font-size:13px;font-weight:700;margin-bottom:3px;">${s.loc}</div>
+    <div style="font-size:11px;color:#aaa;margin-bottom:5px;">${s.desc}</div>
+    <div style="font-size:10px;color:#666;">${s.data}</div>
+  </div>`);
+  mlayer.addLayer(m);
+}
+
+// GPS
+let gpsC=null;
+function getGPS(){
+  if(!navigator.geolocation){showNotif('GPS nu este disponibil.');return;}
+  document.getElementById('btn-gps').textContent='⏳ Se localizează...';
+  navigator.geolocation.getCurrentPosition(
+    pos=>{
+      gpsC={lat:pos.coords.latitude,lng:pos.coords.longitude};
+      document.getElementById('gpsnot').style.display='none';
+      document.getElementById('gps-st').textContent=`✔ Localizat: ${gpsC.lat.toFixed(5)}, ${gpsC.lng.toFixed(5)}`;
+      document.getElementById('gps-st').style.color='#4caf50';
+      document.getElementById('btn-gps').textContent='✔ Localizat';
+      checkContract(gpsC.lat,gpsC.lng);
+    },
+    ()=>{
+      document.getElementById('gpsnot').style.display='block';
+      document.getElementById('btn-gps').textContent='📍 Localizează-mă Automat';
+      showNotif('GPS inactiv — activează localizarea și încearcă din nou.');
+    }
+  );
+}
+
+const SDBQ=[
+  {lat:45.4133,lng:23.3706,strada:'Str. Mihai Viteazu',an:'2022',suma:'980.000 lei',firma:'SC Drumuri Valle SRL',nr:'SEAP/2022/4521'},
+  {lat:45.418,lng:23.375,strada:'Cartier 9 Mai',an:'2023',suma:'2.100.000 lei',firma:'SC Iluminat Public SRL',nr:'SEAP/2023/1234'},
+  {lat:45.410,lng:23.368,strada:'Str. Unirii',an:'2023',suma:'1.200.000 lei',firma:'SC Construct XYZ SRL',nr:'SEAP/2023/8876'},
+];
+function checkContract(lat,lng){
+  let best=SDBQ[0],bd=999;
+  SDBQ.forEach(r=>{const d=Math.abs(r.lat-lat)+Math.abs(r.lng-lng);if(d<bd){bd=d;best=r;}});
+  document.getElementById('ctinfo').style.display='block';
+  document.getElementById('ctdet').innerHTML=`📍 <strong>${best.strada}</strong><br>🏗 Reabilitată în <strong>${best.an}</strong><br>💰 Contract: <strong style="color:#cc0000;">${best.suma}</strong><br>🏢 Executant: <strong>${best.firma}</strong><br>📋 Nr.: <span style="color:#888;">${best.nr}</span>`;
+}
+
+// SUBMIT SESIZARE
+function submitSez(){
+  const tip=document.getElementById('sez-tip').value;
+  const loc=document.getElementById('sez-loc').value.trim();
+  const desc=document.getElementById('sez-desc').value.trim();
+  if(!tip||!loc||!desc){showNotif('⚠ Completează tipul, locația și descrierea!');return;}
+  const s={tip,loc,desc,emoji:SE[tip]||'📌',data:now.toLocaleDateString('ro-RO'),
+    lat:gpsC?gpsC.lat:45.4133+(Math.random()-.5)*.02,
+    lng:gpsC?gpsC.lng:23.3706+(Math.random()-.5)*.02};
+  sesizari.unshift(s);
+  const cm={groapa:'c-gr',copac:'c-co',iluminat:'c-il',abuz:'c-ab',risipa:'c-ri'};
+  if(cm[tip]){const e=document.getElementById(cm[tip]);e.textContent=parseInt(e.textContent)+1;}
+  const ct=document.getElementById('c-to');ct.textContent=parseInt(ct.textContent)+1;
+  if(mapInit)addM(s);
+  renderSez();
+  document.getElementById('sez-tip').value='';
+  document.getElementById('sez-loc').value='';
+  document.getElementById('sez-desc').value='';
+  document.getElementById('ctinfo').style.display='none';
+  gpsC=null;
+  document.getElementById('gps-st').textContent='sau introdu adresa manual';
+  document.getElementById('gps-st').style.color='';
+  document.getElementById('btn-gps').textContent='📍 Localizează-mă Automat';
+  showNotif('✔ Sesizarea a fost trimisă! Îți mulțumim.');
+}
+
+function renderSez(){
+  if(!sesizari.length)return;
+  const list=document.getElementById('sez-list');
+  list.insertAdjacentHTML('afterbegin',sesizari.slice(0,1).map(s=>`
+    <div class="card"><div class="ci">${s.emoji}</div><div class="cb"><span class="sl">${s.tip}</span><h3>${s.loc}</h3><p>${s.desc.substring(0,100)}${s.desc.length>100?'…':''}</p><div class="byl">Cetățean anonim · ${s.data}</div></div></div>
+  `).join(''));
+  const hb=document.getElementById('hsez');
+  const hg=document.getElementById('hsezg');
+  hb.style.display='block';
+  hg.innerHTML=sesizari.slice(0,3).map(s=>`
+    <div class="card" onclick="showPage('sesizari')"><div class="ci">${s.emoji}</div><div class="cb"><span class="sl">${s.tip}</span><h3>${s.loc}</h3><p>${s.desc.substring(0,80)}…</p></div></div>
+  `).join('');
+}
+
+function showNotif(msg){
+  const n=document.getElementById('notif');
+  n.textContent=msg;n.classList.add('show');
+  setTimeout(()=>n.classList.remove('show'),3500);
+}
+</script>
+
+
+</body></html>
